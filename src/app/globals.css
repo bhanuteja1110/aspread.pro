@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+:root {
+  --bg-main: #08090C;
+  --bg-secondary: #0D1016;
+  --bg-elevated: #141821;
+  --graphite: #202530;
+  --text-primary: #F2F2F0;
+  --text-secondary: #9095A1;
+  --blue-muted: #5268B8;
+  --indigo-midnight: #353D71;
+  --highlight-cool: #8B9BCB;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg-main: var(--bg-main);
+  --color-bg-secondary: var(--bg-secondary);
+  --color-bg-elevated: var(--bg-elevated);
+  --color-graphite: var(--graphite);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-blue-muted: var(--blue-muted);
+  --color-indigo-midnight: var(--indigo-midnight);
+  --color-highlight-cool: var(--highlight-cool);
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+::selection {
+  background: rgba(82, 104, 184, 0.34);
+  color: #F2F2F0;
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--highlight-cool);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
+/* Masked luxury display line entrance (renders visible immediately if JS/motion disabled) */
+@keyframes luxuryClipUp {
+  from {
+    transform: translate3d(0, 105%, 0);
+    opacity: 0.01;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes luxuryFadeUp {
+  from {
+    transform: translate3d(0, 14px, 0);
+    opacity: 0.01;
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes luxuryRuleSweep {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.luxury-clip-enter {
+  animation: luxuryClipUp 760ms cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+.luxury-fade-enter {
+  animation: luxuryFadeUp 680ms cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+.luxury-rule-sweep {
+  transform-origin: left center;
+  animation: luxuryRuleSweep 820ms cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+@keyframes ambientDriftA {
+  0%, 100% {
+    transform: translate3d(-4%, -3%, 0) scale(1);
+  }
+  40% {
+    transform: translate3d(5%, 4%, 0) scale(1.06);
+  }
+  75% {
+    transform: translate3d(-2%, 1%, 0) scale(0.98);
+  }
+}
+
+@keyframes ambientDriftB {
+  0%, 100% {
+    transform: translate3d(3%, 4%, 0) scale(1.02);
+  }
+  40% {
+    transform: translate3d(-5%, -3%, 0) scale(0.96);
+  }
+  75% {
+    transform: translate3d(2%, 2%, 0) scale(1.04);
+  }
+}
+
+.ambient-drift-a {
+  animation: ambientDriftA 28s ease-in-out infinite;
+}
+
+.ambient-drift-b {
+  animation: ambientDriftB 34s ease-in-out infinite;
+}
+
+/* Precision hairline hover underline */
+.luxury-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: color 240ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.luxury-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--highlight-cool), var(--blue-muted));
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 340ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.luxury-link:hover {
+  color: var(--highlight-cool);
+}
+
+.luxury-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .luxury-clip-enter,
+  .luxury-fade-enter,
+  .luxury-rule-sweep,
+  .ambient-drift-a,
+  .ambient-drift-b {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

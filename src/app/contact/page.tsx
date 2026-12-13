@@ -1,0 +1,58 @@
+import type { Metadata } from "next";
+import { siteConfig } from "@/data/site";
+import { HairlineRule, LuxuryReveal } from "@/components/motion/luxury-motion";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description: `${siteConfig.signature} — ${siteConfig.email}`,
+};
+
+export default function ContactPage() {
+  return (
+    <section className="mx-auto flex min-h-[calc(100svh-12rem)] max-w-6xl flex-col justify-center px-5 py-20 sm:px-8 lg:px-10">
+      <LuxuryReveal immediate>
+        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#8B9BCB]">
+          Contact · {siteConfig.signature}
+        </p>
+
+        <h1 className="mt-5 max-w-4xl text-[clamp(2.5rem,7vw,5.25rem)] font-medium leading-[0.98] tracking-[-0.042em] text-[#F2F2F0]">
+          Have something in mind?
+        </h1>
+      </LuxuryReveal>
+
+      <div className="my-12">
+        <HairlineRule immediate delay={0.12} />
+      </div>
+
+      <LuxuryReveal immediate delay={0.16}>
+        <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-end">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#9095A1]">
+              Email
+            </p>
+            <a
+              href={`mailto:${siteConfig.email}`}
+              className="luxury-link mt-2 text-[clamp(1.4rem,3.6vw,2.6rem)] font-normal tracking-[-0.025em] text-[#F2F2F0]"
+            >
+              {siteConfig.email}
+            </a>
+          </div>
+
+          <div className="sm:text-right">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#9095A1]">
+              Company
+            </p>
+            <a
+              href={siteConfig.companyUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="luxury-link mt-2 font-mono text-sm tracking-[0.06em] text-[#8B9BCB]"
+            >
+              {siteConfig.companyUrl} ↗
+            </a>
+          </div>
+        </div>
+      </LuxuryReveal>
+    </section>
+  );
+}
