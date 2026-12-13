@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { siteConfig } from "@/data/site";
@@ -53,18 +54,29 @@ export function SiteHeader() {
       <div className="luxury-fade-enter mx-auto flex h-20 max-w-6xl items-center justify-between px-5 sm:px-8 lg:px-10">
         <Link
           href="/"
+          aria-label={siteConfig.signature}
           className="group inline-flex items-center gap-3 text-sm tracking-tight text-[#F2F2F0]"
         >
-          <span
-            aria-hidden="true"
-            className="flex h-3.5 w-3.5 items-center justify-center border border-[#5268B8]/70 transition-colors duration-300 group-hover:border-[#8B9BCB]"
-          >
-            <span className="h-1 w-1 bg-[#8B9BCB]" />
-          </span>
+          <Image
+            src="/images/aspread-mark.png"
+            alt=""
+            width={20}
+            height={20}
+            priority
+            className="h-4.5 w-4.5 object-contain transition-transform duration-300 group-hover:scale-105"
+          />
           <span className="font-medium tracking-[-0.02em]">{siteConfig.name}</span>
-          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#9095A1] transition-colors group-hover:text-[#8B9BCB]">
-            / {siteConfig.company}
+          <span aria-hidden="true" className="font-mono text-[11px] text-[#9095A1]/60">
+            /
           </span>
+          <Image
+            src="/images/aspread-logo.png"
+            alt={siteConfig.company}
+            width={138}
+            height={23}
+            priority
+            className="h-[13px] w-auto object-contain opacity-85 transition-opacity duration-300 group-hover:opacity-100"
+          />
         </Link>
 
         {/* Desktop navigation */}
@@ -147,8 +159,14 @@ export function SiteHeader() {
               })}
             </nav>
 
-            <div className="space-y-2 border-t border-[#202530] pt-6 font-mono text-xs text-[#9095A1]">
-              <p className="text-[#F2F2F0]">{siteConfig.signature}</p>
+            <div className="space-y-3 border-t border-[#202530] pt-6 font-mono text-xs text-[#9095A1]">
+              <Image
+                src="/images/aspread-logo.png"
+                alt={siteConfig.company}
+                width={150}
+                height={25}
+                className="h-3.5 w-auto object-contain"
+              />
               <a
                 href={`mailto:${siteConfig.email}`}
                 className="block text-[#9095A1] transition-colors hover:text-[#8B9BCB]"
@@ -156,12 +174,10 @@ export function SiteHeader() {
                 {siteConfig.email}
               </a>
               <a
-                href={siteConfig.companyUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="block text-[#9095A1] transition-colors hover:text-[#8B9BCB]"
+                href={`mailto:${siteConfig.supportEmail}`}
+                className="block text-[#8B9BCB] transition-colors hover:text-[#F2F2F0]"
               >
-                {siteConfig.companyUrl}
+                Support: {siteConfig.supportEmail}
               </a>
             </div>
           </motion.div>

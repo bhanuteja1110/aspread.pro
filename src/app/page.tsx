@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { siteConfig } from "@/data/site";
 import { HairlineRule, LuxuryReveal } from "@/components/motion/luxury-motion";
 import { FamousFashionHubFeature } from "@/components/project/famous-fashion-hub-showcase";
@@ -38,31 +39,32 @@ export default function HomePage() {
             <HairlineRule immediate delay={0.22} />
           </div>
 
-          <div className="mt-6 flex flex-col justify-between gap-6 sm:mt-8 sm:flex-row sm:items-center">
+          <div className="mt-7 flex flex-col justify-between gap-7 sm:mt-9 sm:flex-row sm:items-center">
             <div className="overflow-hidden">
-              <p
+              <div
                 style={{ animationDelay: "260ms" }}
-                className="luxury-clip-enter text-[clamp(1.35rem,3.1vw,2.35rem)] font-normal tracking-[0.14em] uppercase text-[#8B9BCB]"
+                className="luxury-clip-enter flex items-center"
               >
-                {siteConfig.company}
-              </p>
+                <Image
+                  src="/images/aspread-logo.png"
+                  alt={siteConfig.company}
+                  width={348}
+                  height={57}
+                  priority
+                  className="h-7 w-auto object-contain sm:h-9 md:h-10"
+                />
+              </div>
             </div>
 
             <div
               style={{ animationDelay: "340ms" }}
               className="luxury-fade-enter flex items-center gap-6 font-mono text-xs uppercase tracking-[0.16em]"
             >
-              <Link
-                href="/work"
-                className="luxury-link text-[#F2F2F0]"
-              >
+              <Link href="/work" className="luxury-link text-[#F2F2F0]">
                 Work
                 <span aria-hidden="true">→</span>
               </Link>
-              <Link
-                href="/contact"
-                className="luxury-link text-[#9095A1]"
-              >
+              <Link href="/contact" className="luxury-link text-[#9095A1]">
                 Contact
               </Link>
             </div>
@@ -110,21 +112,24 @@ export default function HomePage() {
                 </h2>
               </div>
 
-              <div className="flex flex-col items-start gap-5 lg:col-span-5 lg:items-end">
+              <div className="flex flex-col items-start gap-6 lg:col-span-5 lg:items-end">
                 <a
                   href={`mailto:${siteConfig.email}`}
                   className="luxury-link text-[clamp(1.25rem,2.6vw,1.85rem)] font-normal tracking-[-0.02em] text-[#F2F2F0]"
                 >
                   {siteConfig.email}
                 </a>
-                <a
-                  href={siteConfig.companyUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="luxury-link font-mono text-xs tracking-[0.08em] text-[#9095A1]"
-                >
-                  {siteConfig.companyUrl} ↗
-                </a>
+                <div className="flex flex-col items-start gap-1.5 lg:items-end">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#9095A1]">
+                    Support
+                  </span>
+                  <a
+                    href={`mailto:${siteConfig.supportEmail}`}
+                    className="luxury-link font-mono text-sm tracking-[0.04em] text-[#8B9BCB]"
+                  >
+                    {siteConfig.supportEmail}
+                  </a>
+                </div>
               </div>
             </div>
           </LuxuryReveal>

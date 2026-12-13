@@ -1,3 +1,5 @@
+import fs from "node:fs";
+import path from "node:path";
 import { ImageResponse } from "next/og";
 
 export const alt = "Bhanuteja × ASpread";
@@ -8,6 +10,9 @@ export const size = {
 export const contentType = "image/png";
 
 export default function OpenGraphImage() {
+  const logoPath = path.join(process.cwd(), "public", "images", "aspread-logo.png");
+  const logoBase64 = fs.readFileSync(logoPath).toString("base64");
+
   return new ImageResponse(
     (
       <div
@@ -37,17 +42,21 @@ export default function OpenGraphImage() {
             textTransform: "uppercase",
           }}
         >
-          <span>ASpread</span>
+          <span>Bhanuteja</span>
           <span style={{ color: "#8B9BCB" }}>aspread.pro</span>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+        <div style={{ display: "flex", flexDirection: "column", gap: "26px" }}>
           <div style={{ fontSize: "96px", fontWeight: 500, letterSpacing: "-0.04em" }}>
             BHANUTEJA
           </div>
-          <div style={{ fontSize: "28px", color: "#9095A1", letterSpacing: "0.14em" }}>
-            ASpread
-          </div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={`data:image/png;base64,${logoBase64}`}
+            alt="ASpread"
+            width={280}
+            height={46}
+          />
         </div>
 
         <div

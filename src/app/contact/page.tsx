@@ -4,7 +4,7 @@ import { HairlineRule, LuxuryReveal } from "@/components/motion/luxury-motion";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `${siteConfig.signature} — ${siteConfig.email}`,
+  description: `${siteConfig.signature} — ${siteConfig.email} · Support: ${siteConfig.supportEmail}`,
 };
 
 export default function ContactPage() {
@@ -25,10 +25,10 @@ export default function ContactPage() {
       </div>
 
       <LuxuryReveal immediate delay={0.16}>
-        <div className="flex flex-col items-start justify-between gap-8 sm:flex-row sm:items-end">
+        <div className="flex flex-col items-start justify-between gap-10 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#9095A1]">
-              Email
+              General
             </p>
             <a
               href={`mailto:${siteConfig.email}`}
@@ -40,15 +40,13 @@ export default function ContactPage() {
 
           <div className="sm:text-right">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#9095A1]">
-              Company
+              Support
             </p>
             <a
-              href={siteConfig.companyUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="luxury-link mt-2 font-mono text-sm tracking-[0.06em] text-[#8B9BCB]"
+              href={`mailto:${siteConfig.supportEmail}`}
+              className="luxury-link mt-2 text-[clamp(1.15rem,2.4vw,1.65rem)] font-normal tracking-[-0.02em] text-[#8B9BCB]"
             >
-              {siteConfig.companyUrl} ↗
+              {siteConfig.supportEmail}
             </a>
           </div>
         </div>

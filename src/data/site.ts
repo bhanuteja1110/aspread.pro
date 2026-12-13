@@ -5,6 +5,7 @@ export const siteConfig = {
   companyUrl: "https://aspread.pro",
   companyDomain: "aspread.pro",
   email: "hello@aspread.pro",
+  supportEmail: "support@aspread.in",
   signature: "Bhanuteja × ASpread",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://aspread.pro",
   nav: [

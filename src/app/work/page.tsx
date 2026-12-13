@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { siteConfig } from "@/data/site";
 import { HairlineRule, LuxuryReveal } from "@/components/motion/luxury-motion";
 import { WorkExhibitionPlate } from "@/components/project/famous-fashion-hub-showcase";
@@ -33,9 +34,17 @@ export default function WorkPage() {
             <h1 className="text-[clamp(2.5rem,7vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.045em] text-[#F2F2F0]">
               {siteConfig.project.name}
             </h1>
-            <p className="mt-4 font-mono text-xs uppercase tracking-[0.18em] text-[#9095A1]">
-              {siteConfig.signature}
-            </p>
+            <div className="mt-5 flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.18em] text-[#9095A1]">
+              <span>{siteConfig.name}</span>
+              <span aria-hidden="true">×</span>
+              <Image
+                src="/images/aspread-logo.png"
+                alt={siteConfig.company}
+                width={138}
+                height={23}
+                className="h-3.5 w-auto object-contain"
+              />
+            </div>
           </div>
 
           <a
