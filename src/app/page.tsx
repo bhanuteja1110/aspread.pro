@@ -14,7 +14,7 @@ export default function HomePage() {
           className="luxury-fade-enter flex items-center justify-between border-b border-[#202530] pb-4 font-mono text-[11px] uppercase tracking-[0.2em] text-[#9095A1]"
           style={{ animationDelay: "60ms" }}
         >
-          <span>{siteConfig.signature}</span>
+          <span>{siteConfig.founderLine}</span>
           <a
             href={siteConfig.companyUrl}
             target="_blank"
@@ -29,9 +29,16 @@ export default function HomePage() {
           <div className="overflow-hidden">
             <h1
               style={{ animationDelay: "110ms" }}
-              className="luxury-clip-enter text-[clamp(3.1rem,11.6vw,9.25rem)] font-medium leading-[0.9] tracking-[-0.048em] text-[#F2F2F0]"
+              className="luxury-clip-enter"
             >
-              {siteConfig.displayName}
+              <Image
+                src="/images/aspread-logo.png"
+                alt={siteConfig.company}
+                width={696}
+                height={114}
+                priority
+                className="h-11 w-auto object-contain sm:h-16 md:h-20 lg:h-24"
+              />
             </h1>
           </div>
 
@@ -41,19 +48,12 @@ export default function HomePage() {
 
           <div className="mt-7 flex flex-col justify-between gap-7 sm:mt-9 sm:flex-row sm:items-center">
             <div className="overflow-hidden">
-              <div
+              <p
                 style={{ animationDelay: "260ms" }}
-                className="luxury-clip-enter flex items-center"
+                className="luxury-clip-enter font-mono text-xs uppercase tracking-[0.22em] text-[#8B9BCB]"
               >
-                <Image
-                  src="/images/aspread-logo.png"
-                  alt={siteConfig.company}
-                  width={348}
-                  height={57}
-                  priority
-                  className="h-7 w-auto object-contain sm:h-9 md:h-10"
-                />
-              </div>
+                {siteConfig.companyDomain}
+              </p>
             </div>
 
             <div

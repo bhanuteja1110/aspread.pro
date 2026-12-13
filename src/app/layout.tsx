@@ -23,23 +23,22 @@ const ibmPlexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.siteUrl),
   title: {
-    default: `${siteConfig.signature}`,
-    template: `%s — ${siteConfig.signature}`,
+    default: siteConfig.company,
+    template: `%s — ${siteConfig.company}`,
   },
-  description: `${siteConfig.name} — ${siteConfig.company}. Personal portfolio featuring ${siteConfig.project.displayName}.`,
-  authors: [{ name: siteConfig.name, url: siteConfig.companyUrl }],
+  description: `${siteConfig.company} — ${siteConfig.founderLine}. Featuring ${siteConfig.project.displayName}.`,
   openGraph: {
     type: "website",
     locale: "en_US",
     url: siteConfig.siteUrl,
-    siteName: siteConfig.signature,
-    title: siteConfig.signature,
-    description: `${siteConfig.name} — ${siteConfig.company}.`,
+    siteName: siteConfig.company,
+    title: siteConfig.company,
+    description: `${siteConfig.company} — ${siteConfig.founderLine}.`,
   },
   twitter: {
     card: "summary_large_image",
-    title: siteConfig.signature,
-    description: `${siteConfig.name} — ${siteConfig.company}.`,
+    title: siteConfig.company,
+    description: `${siteConfig.company} — ${siteConfig.founderLine}.`,
   },
   robots: {
     index: true,

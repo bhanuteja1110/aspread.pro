@@ -1,12 +1,10 @@
 export const siteConfig = {
-  name: "Bhanuteja",
-  displayName: "BHANUTEJA",
   company: "ASpread",
+  founderLine: "Founded by Bhanuteja",
   companyUrl: "https://aspread.pro",
   companyDomain: "aspread.pro",
   email: "hello@aspread.pro",
-  supportEmail: "support@aspread.in",
-  signature: "Bhanuteja × ASpread",
+  supportEmail: "support@aspread.pro",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://aspread.pro",
   nav: [
     { label: "Home", href: "/" },

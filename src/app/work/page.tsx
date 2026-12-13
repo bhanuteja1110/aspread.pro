@@ -7,7 +7,7 @@ import { WorkExhibitionPlate } from "@/components/project/famous-fashion-hub-sho
 
 export const metadata: Metadata = {
   title: `${siteConfig.project.displayName} — Work`,
-  description: `${siteConfig.project.displayName} (${siteConfig.project.url}) — ${siteConfig.signature}.`,
+  description: `${siteConfig.project.displayName} (${siteConfig.project.url}) — ${siteConfig.company}.`,
 };
 
 export default function WorkPage() {
@@ -34,9 +34,7 @@ export default function WorkPage() {
             <h1 className="text-[clamp(2.5rem,7vw,5.5rem)] font-medium leading-[0.95] tracking-[-0.045em] text-[#F2F2F0]">
               {siteConfig.project.name}
             </h1>
-            <div className="mt-5 flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.18em] text-[#9095A1]">
-              <span>{siteConfig.name}</span>
-              <span aria-hidden="true">×</span>
+            <div className="mt-5 flex items-center">
               <Image
                 src="/images/aspread-logo.png"
                 alt={siteConfig.company}

@@ -4,7 +4,7 @@ import { HairlineRule, LuxuryReveal } from "@/components/motion/luxury-motion";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `${siteConfig.signature} — ${siteConfig.email} · Support: ${siteConfig.supportEmail}`,
+  description: `${siteConfig.company} — ${siteConfig.email} · Support: ${siteConfig.supportEmail}`,
 };
 
 export default function ContactPage() {
@@ -12,7 +12,7 @@ export default function ContactPage() {
     <section className="mx-auto flex min-h-[calc(100svh-12rem)] max-w-6xl flex-col justify-center px-5 py-20 sm:px-8 lg:px-10">
       <LuxuryReveal immediate>
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#8B9BCB]">
-          Contact · {siteConfig.signature}
+          Contact · {siteConfig.company}
         </p>
 
         <h1 className="mt-5 max-w-4xl text-[clamp(2.5rem,7vw,5.25rem)] font-medium leading-[0.98] tracking-[-0.042em] text-[#F2F2F0]">

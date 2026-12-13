@@ -54,8 +54,8 @@ export function SiteHeader() {
       <div className="luxury-fade-enter mx-auto flex h-20 max-w-6xl items-center justify-between px-5 sm:px-8 lg:px-10">
         <Link
           href="/"
-          aria-label={siteConfig.signature}
-          className="group inline-flex items-center gap-3 text-sm tracking-tight text-[#F2F2F0]"
+          aria-label={siteConfig.company}
+          className="group inline-flex items-center gap-2.5 text-sm tracking-tight text-[#F2F2F0]"
         >
           <Image
             src="/images/aspread-mark.png"
@@ -65,17 +65,13 @@ export function SiteHeader() {
             priority
             className="h-4.5 w-4.5 object-contain transition-transform duration-300 group-hover:scale-105"
           />
-          <span className="font-medium tracking-[-0.02em]">{siteConfig.name}</span>
-          <span aria-hidden="true" className="font-mono text-[11px] text-[#9095A1]/60">
-            /
-          </span>
           <Image
             src="/images/aspread-logo.png"
             alt={siteConfig.company}
             width={138}
             height={23}
             priority
-            className="h-[13px] w-auto object-contain opacity-85 transition-opacity duration-300 group-hover:opacity-100"
+            className="h-[14px] w-auto object-contain opacity-95 transition-opacity duration-300 group-hover:opacity-100"
           />
         </Link>
 

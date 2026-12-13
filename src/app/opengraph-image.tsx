@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "Bhanuteja × ASpread";
+export const alt = "ASpread";
 export const size = {
   width: 1200,
   height: 630,
@@ -42,20 +42,17 @@ export default function OpenGraphImage() {
             textTransform: "uppercase",
           }}
         >
-          <span>Bhanuteja</span>
+          <span>Founded by Bhanuteja</span>
           <span style={{ color: "#8B9BCB" }}>aspread.pro</span>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: "26px" }}>
-          <div style={{ fontSize: "96px", fontWeight: 500, letterSpacing: "-0.04em" }}>
-            BHANUTEJA
-          </div>
+        <div style={{ display: "flex", alignItems: "center" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={`data:image/png;base64,${logoBase64}`}
             alt="ASpread"
-            width={280}
-            height={46}
+            width={560}
+            height={92}
           />
         </div>
 
@@ -70,8 +67,8 @@ export default function OpenGraphImage() {
             color: "#9095A1",
           }}
         >
-          <span>Bhanuteja × ASpread</span>
           <span>hello@aspread.pro</span>
+          <span>support@aspread.pro</span>
         </div>
       </div>
     ),
