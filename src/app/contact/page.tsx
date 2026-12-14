@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/data/site";
 import { HairlineRule, LuxuryReveal } from "@/components/motion/luxury-motion";
+import { RazorpayCheckout } from "@/components/payment/razorpay-checkout";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -49,6 +50,12 @@ export default function ContactPage() {
               {siteConfig.supportEmail}
             </a>
           </div>
+        </div>
+      </LuxuryReveal>
+
+      <LuxuryReveal immediate delay={0.22}>
+        <div className="mt-14">
+          <RazorpayCheckout />
         </div>
       </LuxuryReveal>
     </section>

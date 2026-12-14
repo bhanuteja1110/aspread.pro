@@ -4,6 +4,7 @@ import Image from "next/image";
 import { siteConfig } from "@/data/site";
 import { HairlineRule, LuxuryReveal } from "@/components/motion/luxury-motion";
 import { FamousFashionHubFeature } from "@/components/project/famous-fashion-hub-showcase";
+import { RazorpayCheckout } from "@/components/payment/razorpay-checkout";
 
 export default function HomePage() {
   return (
@@ -131,6 +132,12 @@ export default function HomePage() {
                   </a>
                 </div>
               </div>
+            </div>
+          </LuxuryReveal>
+
+          <LuxuryReveal y={18} delay={0.08}>
+            <div className="mt-14">
+              <RazorpayCheckout />
             </div>
           </LuxuryReveal>
         </div>
