@@ -4,10 +4,19 @@ import Image from "next/image";
 import { siteConfig } from "@/data/site";
 import { HairlineRule, LuxuryReveal } from "@/components/motion/luxury-motion";
 import { WorkExhibitionPlate } from "@/components/project/famous-fashion-hub-showcase";
+import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
   title: `${siteConfig.project.displayName} — Work`,
-  description: `${siteConfig.project.displayName} (${siteConfig.project.url}) — ${siteConfig.company}.`,
+  description: `${siteConfig.project.displayName} (${siteConfig.project.url}) — featured work by ${siteConfig.company}, founded by ${siteConfig.founderName}.`,
+  alternates: {
+    canonical: "/work",
+  },
+  openGraph: {
+    url: "/work",
+    title: `${siteConfig.project.displayName} — Work — ${siteConfig.company}`,
+    description: `${siteConfig.project.displayName} (${siteConfig.project.url}) — featured work by ${siteConfig.company}.`,
+  },
 };
 
 export default function WorkPage() {
@@ -45,15 +54,15 @@ export default function WorkPage() {
             </div>
           </div>
 
-          <a
+          <Button
             href={siteConfig.project.url}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex w-fit items-center gap-3 border border-[#202530] bg-[#0D1016] px-6 py-3.5 font-mono text-xs uppercase tracking-[0.14em] text-[#F2F2F0] transition-all duration-300 hover:border-[#5268B8] hover:bg-[#141821] hover:text-[#8B9BCB]"
+            external
+            variant="secondary"
+            size="md"
+            icon="↗"
           >
             {siteConfig.project.url}
-            <span aria-hidden="true">↗</span>
-          </a>
+          </Button>
         </div>
       </LuxuryReveal>
 
@@ -67,6 +76,8 @@ export default function WorkPage() {
           <WorkExhibitionPlate
             src={heroShot.src}
             alt={heroShot.alt}
+            width={heroShot.width}
+            height={heroShot.height}
             caption="01 / Storefront Experience"
             priority
           />
@@ -76,25 +87,21 @@ export default function WorkPage() {
           <WorkExhibitionPlate
             src={catalogShot.src}
             alt={catalogShot.alt}
+            width={catalogShot.width}
+            height={catalogShot.height}
             caption="02 / Product Catalog"
           />
         </LuxuryReveal>
       </div>
 
-      <div className="mt-16 flex flex-wrap items-center justify-between gap-6 border-t border-[#202530] pt-10">
-        <Link
-          href="/"
-          className="luxury-link font-mono text-xs uppercase tracking-[0.14em] text-[#9095A1]"
-        >
+      <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-[#202530] pt-10">
+        <Button href="/" variant="ghost" size="md">
           ← Return Home
-        </Link>
+        </Button>
 
-        <Link
-          href="/contact"
-          className="luxury-link font-mono text-xs uppercase tracking-[0.14em] text-[#F2F2F0]"
-        >
-          Have something in mind? →
-        </Link>
+        <Button href="/contact#packages" variant="primary" size="md" icon="→">
+          Have something in mind?
+        </Button>
       </div>
     </article>
   );

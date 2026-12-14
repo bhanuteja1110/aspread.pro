@@ -42,7 +42,7 @@ export default function OpenGraphImage() {
             textTransform: "uppercase",
           }}
         >
-          <span>Founded by Bhanuteja</span>
+          <span>Founded by Sanjeevanraopet Bhanuteja</span>
           <span style={{ color: "#8B9BCB" }}>aspread.pro</span>
         </div>
 

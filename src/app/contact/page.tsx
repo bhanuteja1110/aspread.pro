@@ -5,7 +5,15 @@ import { RazorpayCheckout } from "@/components/payment/razorpay-checkout";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `${siteConfig.company} — ${siteConfig.email} · Support: ${siteConfig.supportEmail}`,
+  description: `Contact ${siteConfig.company} (${siteConfig.founderName}) — ${siteConfig.email} · Support: ${siteConfig.supportEmail}. Book website packages with Razorpay.`,
+  alternates: {
+    canonical: "/contact",
+  },
+  openGraph: {
+    url: "/contact",
+    title: `Contact — ${siteConfig.company}`,
+    description: `Contact ${siteConfig.company} (${siteConfig.founderName}) — ${siteConfig.email} · Support: ${siteConfig.supportEmail}.`,
+  },
 };
 
 export default function ContactPage() {
@@ -54,7 +62,7 @@ export default function ContactPage() {
       </LuxuryReveal>
 
       <LuxuryReveal immediate delay={0.22}>
-        <div className="mt-14">
+        <div id="packages" className="mt-14 scroll-mt-24">
           <RazorpayCheckout />
         </div>
       </LuxuryReveal>

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
   return (
@@ -9,16 +9,13 @@ export default function NotFound() {
       <h1 className="mt-4 text-4xl font-medium tracking-[-0.03em] text-[#F2F2F0] sm:text-5xl">
         Page not found.
       </h1>
-      <div className="mt-10 flex flex-wrap gap-6">
-        <Link href="/" className="luxury-link font-mono text-xs uppercase tracking-[0.14em]">
-          Return Home →
-        </Link>
-        <Link
-          href="/work"
-          className="luxury-link font-mono text-xs uppercase tracking-[0.14em] text-[#9095A1]"
-        >
-          Selected Work →
-        </Link>
+      <div className="mt-10 flex flex-wrap gap-4">
+        <Button href="/" variant="primary" size="md" icon="→">
+          Return Home
+        </Button>
+        <Button href="/work" variant="secondary" size="md" icon="→">
+          Selected Work
+        </Button>
       </div>
     </section>
   );

@@ -1,9 +1,11 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import Script from "next/script";
+import { motion } from "framer-motion";
 import { servicePackages, type ServicePackage } from "@/data/products";
 import { siteConfig } from "@/data/site";
+import { Button, type ButtonInteractiveState } from "@/components/ui/button";
 
 const RAZORPAY_CHECKOUT_SCRIPT = "https://checkout.razorpay.com/v1/checkout.js";
 
@@ -99,14 +101,23 @@ function ensureRazorpayLoaded(): Promise<RazorpayConstructor> {
           if (typeof window.Razorpay === "function") {
             resolve(window.Razorpay);
           } else {
-            reject(new Error("Razorpay Checkout SDK did not initialize."));
+            reject(
+              new Error(
+                "Unable to open the payment window. Please refresh and try again."
+              )
+            );
           }
         },
         { once: true }
       );
       existing.addEventListener(
         "error",
-        () => reject(new Error("Failed to load Razorpay Checkout script.")),
+        () =>
+          reject(
+            new Error(
+              "Unable to reach payment provider. Please check your connection and try again."
+            )
+          ),
         { once: true }
       );
       return;
@@ -119,11 +130,19 @@ function ensureRazorpayLoaded(): Promise<RazorpayConstructor> {
       if (typeof window.Razorpay === "function") {
         resolve(window.Razorpay);
       } else {
-        reject(new Error("Razorpay Checkout SDK did not initialize."));
+        reject(
+          new Error(
+            "Unable to open the payment window. Please refresh and try again."
+          )
+        );
       }
     };
     script.onerror = () => {
-      reject(new Error("Failed to load Razorpay Checkout script."));
+      reject(
+        new Error(
+          "Unable to reach payment provider. Please check your connection and try again."
+        )
+      );
     };
     document.body.appendChild(script);
   });
@@ -131,7 +150,7 @@ function ensureRazorpayLoaded(): Promise<RazorpayConstructor> {
 
 export function RazorpayCheckout({
   title = "Select a Website Package",
-  subtitle = "Choose an option below and pay securely via Razorpay Standard Checkout.",
+  subtitle = "Choose a package below and complete your booking securely with Razorpay.",
 }: {
   title?: string;
   subtitle?: string;
@@ -140,37 +159,35 @@ export function RazorpayCheckout({
     servicePackages[0].id
   );
   const [status, setStatus] = useState<CheckoutStatus>({ type: "idle" });
-  const [scriptReady, setScriptReady] = useState<boolean>(false);
   const modalSettledRef = useRef<boolean>(false);
-
-  useEffect(() => {
-    if (typeof window !== "undefined" && typeof window.Razorpay === "function") {
-      setScriptReady(true);
-    }
-  }, []);
 
   const selectedPackage =
     servicePackages.find((pkg) => pkg.id === selectedId) ?? servicePackages[0];
   const isBusy = status.type === "loading";
+  const buttonState: ButtonInteractiveState =
+    status.type === "loading"
+      ? "loading"
+      : status.type === "success"
+        ? "success"
+        : "idle";
 
   async function handleCheckout(pkg: ServicePackage) {
     if (pkg.amountPaise < 100) {
       setStatus({
         type: "error",
-        message: "Minimum payment amount is ₹1.00 (100 paise).",
+        message: "Minimum payment amount is ₹1.00.",
       });
       return;
     }
 
     setStatus({
       type: "loading",
-      message: `Creating order for ${pkg.name} (${pkg.priceLabel})...`,
+      message: `Preparing checkout for ${pkg.name} (${pkg.priceLabel})...`,
     });
     modalSettledRef.current = false;
 
     try {
       const RazorpaySdk = await ensureRazorpayLoaded();
-      setScriptReady(true);
 
       const orderRes = await fetch("/api/create-order", {
         method: "POST",
@@ -201,9 +218,14 @@ export function RazorpayCheckout({
         typeof orderData.amount !== "number" ||
         !orderData.currency
       ) {
+        const friendlyError =
+          orderRes.status === 401 || orderRes.status >= 500
+            ? "Online checkout is temporarily unavailable. Please contact support@aspread.pro."
+            : orderData.error ||
+              "Unable to start checkout right now. Please try again.";
         setStatus({
           type: "error",
-          message: orderData.error || "Could not create Razorpay order.",
+          message: friendlyError,
         });
         return;
       }
@@ -212,12 +234,12 @@ export function RazorpayCheckout({
         setStatus({
           type: "error",
           message:
-            "Razorpay public key is not configured (RAZORPAY_KEY_ID / NEXT_PUBLIC_RAZORPAY_KEY_ID).",
+            "Online payments are temporarily unavailable. Please contact support@aspread.pro.",
         });
         return;
       }
 
-      setStatus({ type: "loading", message: "Opening Razorpay checkout..." });
+      setStatus({ type: "loading", message: "Opening payment window..." });
 
       const rzp = new RazorpaySdk({
         key: checkoutKey,
@@ -238,7 +260,7 @@ export function RazorpayCheckout({
             if (!modalSettledRef.current) {
               setStatus({
                 type: "cancelled",
-                message: "Checkout dismissed before payment completion.",
+                message: "Payment cancelled. You can resume whenever ready.",
               });
             }
           },
@@ -247,7 +269,7 @@ export function RazorpayCheckout({
           modalSettledRef.current = true;
           setStatus({
             type: "loading",
-            message: "Verifying payment signature...",
+            message: "Confirming your payment...",
           });
 
           try {
@@ -271,14 +293,17 @@ export function RazorpayCheckout({
               setStatus({
                 type: "error",
                 message:
-                  verifyData.error || "Payment signature verification failed.",
+                  verifyData.error ||
+                  "We could not confirm this payment. Please contact support@aspread.pro.",
               });
               return;
             }
 
             setStatus({
               type: "success",
-              message: verifyData.message || "Payment verified successfully.",
+              message:
+                verifyData.message ||
+                "Payment confirmed. We will reach out shortly to begin your build.",
               orderId: response.razorpay_order_id,
               paymentId: response.razorpay_payment_id,
               packageName: pkg.name,
@@ -287,7 +312,7 @@ export function RazorpayCheckout({
             setStatus({
               type: "error",
               message:
-                "Network error while verifying payment signature. Please contact support.",
+                "Connection interrupted while confirming payment. Please contact support@aspread.pro.",
             });
           }
         },
@@ -298,7 +323,7 @@ export function RazorpayCheckout({
         const reason =
           failure.error?.description ||
           failure.error?.reason ||
-          "Payment failed. Please try again.";
+          "Payment could not be completed. Please try again.";
         setStatus({
           type: "error",
           message: reason,
@@ -310,7 +335,7 @@ export function RazorpayCheckout({
       const message =
         err instanceof Error
           ? err.message
-          : "Unable to initialize Razorpay checkout.";
+          : "Unable to open the payment window. Please try again.";
       setStatus({ type: "error", message });
     }
   }
@@ -320,18 +345,18 @@ export function RazorpayCheckout({
       <Script
         src={RAZORPAY_CHECKOUT_SCRIPT}
         strategy="afterInteractive"
-        onLoad={() => setScriptReady(true)}
         onError={() =>
           setStatus({
             type: "error",
-            message: "Failed to load Razorpay Checkout script.",
+            message:
+              "Unable to reach payment provider. Please check your connection and try again.",
           })
         }
       />
 
       <div className="space-y-2">
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#8B9BCB]">
-          Razorpay Checkout
+          Book Your Website
         </p>
         <h3 className="text-xl font-medium tracking-[-0.02em] text-[#F2F2F0] sm:text-2xl">
           {title}
@@ -347,19 +372,21 @@ export function RazorpayCheckout({
         {servicePackages.map((pkg) => {
           const isSelected = pkg.id === selectedPackage.id;
           return (
-            <button
+            <motion.button
               key={pkg.id}
               type="button"
               role="radio"
               aria-checked={isSelected}
               disabled={isBusy}
+              whileTap={isBusy ? undefined : { scale: 0.985 }}
+              transition={{ type: "spring", stiffness: 460, damping: 30 }}
               onClick={() => {
                 setSelectedId(pkg.id);
                 if (status.type !== "idle") {
                   setStatus({ type: "idle" });
                 }
               }}
-              className={`group flex flex-col justify-between rounded-[4px] border p-5 text-left transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-60 ${
+              className={`group flex min-h-[44px] flex-col justify-between rounded-[4px] border p-5 text-left transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60 ${
                 isSelected
                   ? "border-[#5268B8] bg-[#141821]"
                   : "border-[#202530] bg-[#08090C] hover:border-[#5268B8]/60 hover:bg-[#141821]/60"
@@ -392,10 +419,10 @@ export function RazorpayCheckout({
                   {pkg.priceLabel}
                 </span>
                 <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9095A1]">
-                  INR ({pkg.shortLabel})
+                  One-time · INR
                 </span>
               </div>
-            </button>
+            </motion.button>
           );
         })}
       </div>
@@ -406,21 +433,23 @@ export function RazorpayCheckout({
             {selectedPackage.name} — {selectedPackage.priceLabel}
           </p>
           <p className="font-mono text-[11px] text-[#9095A1]">
-            {scriptReady
-              ? "Razorpay Checkout SDK ready"
-              : "Razorpay Standard Checkout · INR"}
+            Secured by Razorpay · UPI, Cards & NetBanking
           </p>
         </div>
 
-        <button
+        <Button
           type="button"
+          variant="primary"
+          size="lg"
+          state={buttonState}
+          loadingText="Processing..."
+          successText="Payment Confirmed"
+          icon="→"
           onClick={() => handleCheckout(selectedPackage)}
-          disabled={isBusy}
-          className="inline-flex h-11 items-center justify-center gap-3 border border-[#5268B8] bg-[#141821] px-6 font-mono text-xs uppercase tracking-[0.14em] text-[#F2F2F0] transition-all duration-300 hover:bg-[#5268B8]/25 hover:text-[#FFFFFF] disabled:cursor-not-allowed disabled:opacity-60"
+          className="w-full sm:w-auto"
         >
-          {isBusy ? "Processing..." : `Pay ${selectedPackage.priceLabel}`}
-          <span aria-hidden="true">→</span>
-        </button>
+          Pay {selectedPackage.priceLabel}
+        </Button>
       </div>
 
       {status.type !== "idle" && (
@@ -440,7 +469,7 @@ export function RazorpayCheckout({
           <p>{status.message}</p>
           {status.type === "success" && (
             <p className="mt-1 text-[11px] text-emerald-300/80">
-              {status.packageName} · Order: {status.orderId} · Payment:{" "}
+              {status.packageName} · Order: {status.orderId} · Reference:{" "}
               {status.paymentId}
             </p>
           )}

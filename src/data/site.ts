@@ -1,11 +1,17 @@
 export const siteConfig = {
   company: "ASpread",
-  founderLine: "Founded by Bhanuteja",
+  founderName: "Sanjeevanraopet Bhanuteja",
+  founderShortName: "Bhanuteja",
+  founderLine: "Founded by Sanjeevanraopet Bhanuteja",
+  tagline: "Custom Websites, Domains & Payment Integration",
+  description:
+    "Official website of ASpread by Sanjeevanraopet Bhanuteja. Custom website design, domain setup, and payment integration.",
   companyUrl: "https://aspread.pro",
   companyDomain: "aspread.pro",
   email: "hello@aspread.pro",
   supportEmail: "support@aspread.pro",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || "https://aspread.pro",
+  socialProfiles: ["https://github.com/bhanuteja1110"] as const,
   nav: [
     { label: "Home", href: "/" },
     { label: "Work", href: "/work" },
@@ -22,13 +28,17 @@ export const siteConfig = {
       {
         id: "storefront-hero",
         label: "Storefront",
-        src: "/images/famous-fashion-hub/hero-desktop.png",
+        src: "/images/famous-fashion-hub/hero-desktop.webp",
+        width: 1422,
+        height: 748,
         alt: "Famous Fashion Hub live storefront desktop view at famousfashionhub.in",
       },
       {
         id: "storefront-catalog",
         label: "Catalog",
-        src: "/images/famous-fashion-hub/catalog-desktop.png",
+        src: "/images/famous-fashion-hub/catalog-desktop.webp",
+        width: 1422,
+        height: 748,
         alt: "Famous Fashion Hub product catalog desktop view at famousfashionhub.in/shop",
       },
     ],

@@ -1,37 +1,38 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { siteConfig } from "@/data/site";
 import { LUXURY_EASE } from "@/components/motion/luxury-motion";
+import { usePerformanceTier } from "@/components/motion/performance-provider";
+import { Button } from "@/components/ui/button";
 
 export function FamousFashionHubFeature() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [allowParallax, setAllowParallax] = useState(false);
-
-  useEffect(() => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!reduced) setAllowParallax(true);
-  }, []);
+  const { allowRichMotion } = usePerformanceTier();
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start end", "end start"],
   });
 
-  const parallaxY = useTransform(scrollYProgress, [0, 1], allowParallax ? [12, -12] : [0, 0]);
+  const parallaxY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    allowRichMotion ? [14, -14] : [0, 0]
+  );
   const primaryImage = siteConfig.project.images[0];
 
   return (
-    <div ref={containerRef} className="space-y-10 sm:space-y-14">
+    <div ref={containerRef} className="space-y-10 sm:space-y-12">
       <div className="flex flex-col justify-between gap-6 border-b border-[#202530] pb-8 lg:flex-row lg:items-end">
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-[#8B9BCB]">
             {siteConfig.project.eyebrow}
           </p>
-          <h2 className="mt-4 text-[clamp(2.2rem,5.5vw,4.5rem)] font-medium leading-[0.98] tracking-[-0.04em] text-[#F2F2F0]">
+          <h2 className="mt-4 text-[clamp(2rem,5vw,4.25rem)] font-medium leading-[0.98] tracking-[-0.04em] text-[#F2F2F0]">
             {siteConfig.project.name}
           </h2>
         </div>
@@ -41,7 +42,7 @@ export function FamousFashionHubFeature() {
             href={siteConfig.project.url}
             target="_blank"
             rel="noreferrer"
-            className="luxury-link font-mono text-xs tracking-[0.06em] text-[#9095A1]"
+            className="luxury-link min-h-[44px] font-mono text-xs tracking-[0.06em] text-[#9095A1]"
           >
             {siteConfig.project.url}
             <span aria-hidden="true">↗</span>
@@ -61,15 +62,17 @@ export function FamousFashionHubFeature() {
         />
 
         <motion.div
-          style={{ y: parallaxY }}
+          style={allowRichMotion ? { y: parallaxY } : undefined}
           className="relative aspect-[1422/748] w-full overflow-hidden rounded-[2px] border border-[#202530]/80 bg-[#0D1016]"
         >
           <Image
             src={primaryImage.src}
             alt={primaryImage.alt}
-            fill
+            width={primaryImage.width}
+            height={primaryImage.height}
+            loading="lazy"
             sizes="(max-width: 1152px) 100vw, 1152px"
-            className="object-contain transition-transform duration-700 ease-out group-hover:scale-[1.014]"
+            className="h-full w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.012]"
           />
         </motion.div>
 
@@ -91,22 +94,19 @@ export function FamousFashionHubFeature() {
       </Link>
 
       <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-        <Link
-          href="/work"
-          className="inline-flex items-center gap-3 border border-[#202530] bg-[#0D1016] px-6 py-3.5 font-mono text-xs uppercase tracking-[0.14em] text-[#F2F2F0] transition-all duration-300 hover:border-[#5268B8] hover:bg-[#141821] hover:text-[#8B9BCB]"
-        >
+        <Button href="/work" variant="primary" size="md" icon="→">
           Explore Project
-          <span aria-hidden="true">→</span>
-        </Link>
+        </Button>
 
-        <a
+        <Button
           href={siteConfig.project.url}
-          target="_blank"
-          rel="noreferrer"
-          className="luxury-link font-mono text-xs uppercase tracking-[0.12em] text-[#9095A1]"
+          external
+          variant="secondary"
+          size="md"
+          icon="↗"
         >
-          Visit {siteConfig.project.domain} ↗
-        </a>
+          Visit {siteConfig.project.domain}
+        </Button>
       </div>
     </div>
   );
@@ -116,28 +116,34 @@ export function WorkExhibitionPlate({
   src,
   alt,
   caption,
+  width = 1422,
+  height = 748,
   priority = false,
 }: {
   src: string;
   alt: string;
   caption: string;
+  width?: number;
+  height?: number;
   priority?: boolean;
 }) {
   return (
     <motion.figure
       initial={false}
       whileHover={{ y: -2 }}
-      transition={{ duration: 0.45, ease: LUXURY_EASE }}
+      transition={{ duration: 0.4, ease: LUXURY_EASE }}
       className="group overflow-hidden rounded-[4px] border border-[#202530] bg-[#141821] p-2.5 transition-colors duration-500 hover:border-[#5268B8]/60 sm:p-4"
     >
       <div className="relative aspect-[1422/748] w-full overflow-hidden rounded-[2px] border border-[#202530]/80 bg-[#0D1016]">
         <Image
           src={src}
           alt={alt}
-          fill
+          width={width}
+          height={height}
           priority={priority}
+          loading={priority ? undefined : "lazy"}
           sizes="(max-width: 1152px) 100vw, 1152px"
-          className="object-contain transition-transform duration-700 ease-out group-hover:scale-[1.012]"
+          className="h-full w-full object-contain transition-transform duration-700 ease-out group-hover:scale-[1.01]"
         />
       </div>
       <figcaption className="mt-3.5 flex items-center justify-between px-1 pb-1 font-mono text-[11px] uppercase tracking-[0.14em] text-[#9095A1]">

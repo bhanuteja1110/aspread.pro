@@ -22,12 +22,12 @@ export function SiteFooter() {
           </p>
         </div>
 
-        <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-6 text-xs">
+        <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-2 text-xs sm:gap-4">
           {siteConfig.nav.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="text-[#9095A1] transition-colors duration-200 hover:text-[#F2F2F0]"
+              className="inline-flex min-h-[44px] items-center px-2 text-[#9095A1] transition-colors duration-200 hover:text-[#F2F2F0]"
             >
               {item.label}
             </Link>
@@ -36,7 +36,7 @@ export function SiteFooter() {
             href={siteConfig.companyUrl}
             target="_blank"
             rel="noreferrer"
-            className="font-mono text-[11px] text-[#8B9BCB] transition-colors duration-200 hover:text-[#F2F2F0]"
+            className="inline-flex min-h-[44px] items-center px-2 font-mono text-[11px] text-[#8B9BCB] transition-colors duration-200 hover:text-[#F2F2F0]"
           >
             {siteConfig.companyDomain} ↗
           </a>

@@ -20,30 +20,68 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: "swap",
 });
 
+const baseUrl = siteConfig.siteUrl.replace(/\/$/, "");
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+
 export const metadata: Metadata = {
-  metadataBase: new URL(siteConfig.siteUrl),
+  metadataBase: new URL(baseUrl),
   title: {
-    default: siteConfig.company,
+    default: `${siteConfig.company} | ${siteConfig.tagline} — ${siteConfig.founderName}`,
     template: `%s — ${siteConfig.company}`,
   },
-  description: `${siteConfig.company} — ${siteConfig.founderLine}. Featuring ${siteConfig.project.displayName}.`,
+  description: siteConfig.description,
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: siteConfig.siteUrl,
+    url: baseUrl,
     siteName: siteConfig.company,
-    title: siteConfig.company,
-    description: `${siteConfig.company} — ${siteConfig.founderLine}.`,
+    title: `${siteConfig.company} — ${siteConfig.tagline}`,
+    description: siteConfig.description,
   },
   twitter: {
     card: "summary_large_image",
-    title: siteConfig.company,
-    description: `${siteConfig.company} — ${siteConfig.founderLine}.`,
+    title: `${siteConfig.company} — ${siteConfig.tagline}`,
+    description: siteConfig.description,
   },
   robots: {
     index: true,
     follow: true,
   },
+  ...(googleVerification ? { verification: { google: googleVerification } } : {}),
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${baseUrl}/#organization`,
+      name: siteConfig.company,
+      alternateName: "ASPREAD",
+      url: `${baseUrl}/`,
+      logo: `${baseUrl}/images/aspread-logo.png`,
+      email: siteConfig.email,
+      founder: {
+        "@id": `${baseUrl}/#person`,
+      },
+      sameAs: [...siteConfig.socialProfiles],
+    },
+    {
+      "@type": "Person",
+      "@id": `${baseUrl}/#person`,
+      name: siteConfig.founderName,
+      alternateName: siteConfig.founderShortName,
+      url: `${baseUrl}/`,
+      jobTitle: "Founder",
+      worksFor: {
+        "@id": `${baseUrl}/#organization`,
+      },
+      sameAs: [...siteConfig.socialProfiles],
+    },
+  ],
 };
 
 export const viewport: Viewport = {
@@ -79,6 +117,12 @@ export default function RootLayout({
             <SiteFooter />
           </div>
         </MotionProvider>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
       </body>
     </html>
   );

@@ -6,30 +6,38 @@ export function AmbientBackdrop() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 -z-10 overflow-hidden bg-[#08090C]"
     >
-      {/* Subtle architectural vignette */}
+      {/* Lightweight static architectural gradient (zero SVG turbulence filters) */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 85% 65% at 50% 0%, #0D1016 0%, #08090C 72%)",
+            "radial-gradient(ellipse 85% 65% at 50% 0%, #0D1016 0%, #08090C 74%)",
         }}
       />
 
-      {/* Primary midnight-indigo & muted-blue blended atmospheric field */}
+      {/* Desktop-only subtle GPU-composited atmospheric fields (disabled on mobile for locked 60fps scroll) */}
       <div
-        className="ambient-drift-a absolute -top-[22%] left-[12%] h-[68vh] w-[72vw] rounded-full opacity-55 will-change-transform"
+        className="ambient-drift-a absolute -top-[20%] left-[12%] hidden h-[64vh] w-[68vw] rounded-full opacity-50 md:block"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(53, 61, 113, 0.22) 0%, rgba(82, 104, 184, 0.08) 42%, rgba(8, 9, 12, 0) 74%)",
+            "radial-gradient(circle at 50% 50%, rgba(53, 61, 113, 0.20) 0%, rgba(82, 104, 184, 0.07) 42%, rgba(8, 9, 12, 0) 74%)",
         }}
       />
 
-      {/* Secondary graphite & cool highlight counter-field */}
       <div
-        className="ambient-drift-b absolute right-[-14%] bottom-[-18%] h-[70vh] w-[66vw] rounded-full opacity-50 will-change-transform"
+        className="ambient-drift-b absolute right-[-14%] bottom-[-18%] hidden h-[64vh] w-[62vw] rounded-full opacity-45 md:block"
         style={{
           background:
-            "radial-gradient(circle at 50% 50%, rgba(82, 104, 184, 0.14) 0%, rgba(32, 37, 48, 0.24) 45%, rgba(8, 9, 12, 0) 76%)",
+            "radial-gradient(circle at 50% 50%, rgba(82, 104, 184, 0.13) 0%, rgba(32, 37, 48, 0.22) 45%, rgba(8, 9, 12, 0) 76%)",
+        }}
+      />
+
+      {/* Static subtle radial tint on mobile (zero continuous animation) */}
+      <div
+        className="absolute inset-x-0 top-0 h-[55vh] opacity-40 md:hidden"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 10%, rgba(53, 61, 113, 0.22) 0%, rgba(8, 9, 12, 0) 70%)",
         }}
       />
 
@@ -39,20 +47,6 @@ export function AmbientBackdrop() {
         <span className="h-full w-px bg-[#202530]/30" />
         <span className="h-full w-px bg-[#202530]/45" />
       </div>
-
-      {/* Ultra-delicate matte noise texture eliminating gradient banding */}
-      <svg className="absolute inset-0 h-full w-full opacity-[0.028]">
-        <filter id="black-luxury-grain">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.82"
-            numOctaves="3"
-            stitchTiles="stitch"
-          />
-          <feColorMatrix type="saturate" values="0" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#black-luxury-grain)" />
-      </svg>
     </div>
   );
 }
