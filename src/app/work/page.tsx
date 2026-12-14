@@ -6,16 +6,42 @@ import { HairlineRule, LuxuryReveal } from "@/components/motion/luxury-motion";
 import { WorkExhibitionPlate } from "@/components/project/famous-fashion-hub-showcase";
 import { Button } from "@/components/ui/button";
 
+const workTitle = `${siteConfig.project.displayName} — Work`;
+const workDescription = `${siteConfig.project.displayName} (${siteConfig.project.url}) — featured digital commerce project built by ${siteConfig.company}, founded by ${siteConfig.founderName}.`;
+
 export const metadata: Metadata = {
-  title: `${siteConfig.project.displayName} — Work`,
-  description: `${siteConfig.project.displayName} (${siteConfig.project.url}) — featured work by ${siteConfig.company}, founded by ${siteConfig.founderName}.`,
+  title: workTitle,
+  description: workDescription,
   alternates: {
     canonical: "/work",
   },
   openGraph: {
+    type: "website",
+    siteName: siteConfig.company,
     url: "/work",
-    title: `${siteConfig.project.displayName} — Work — ${siteConfig.company}`,
-    description: `${siteConfig.project.displayName} (${siteConfig.project.url}) — featured work by ${siteConfig.company}.`,
+    title: `${workTitle} — ${siteConfig.company}`,
+    description: workDescription,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `${workTitle} — ${siteConfig.company}`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${workTitle} — ${siteConfig.company}`,
+    description: workDescription,
+    images: [
+      {
+        url: "/twitter-image",
+        width: 1200,
+        height: 630,
+        alt: `${workTitle} — ${siteConfig.company}`,
+      },
+    ],
   },
 };
 

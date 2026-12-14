@@ -3,16 +3,41 @@ import { siteConfig } from "@/data/site";
 import { HairlineRule, LuxuryReveal } from "@/components/motion/luxury-motion";
 import { RazorpayCheckout } from "@/components/payment/razorpay-checkout";
 
+const contactDescription = `Contact ${siteConfig.company} (${siteConfig.founderName}) at ${siteConfig.email} or ${siteConfig.supportEmail} to start a website or commerce build.`;
+
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Contact ${siteConfig.company} (${siteConfig.founderName}) — ${siteConfig.email} · Support: ${siteConfig.supportEmail}. Book website packages with Razorpay.`,
+  description: contactDescription,
   alternates: {
     canonical: "/contact",
   },
   openGraph: {
+    type: "website",
+    siteName: siteConfig.company,
     url: "/contact",
     title: `Contact — ${siteConfig.company}`,
-    description: `Contact ${siteConfig.company} (${siteConfig.founderName}) — ${siteConfig.email} · Support: ${siteConfig.supportEmail}.`,
+    description: contactDescription,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: `Contact — ${siteConfig.company}`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Contact — ${siteConfig.company}`,
+    description: contactDescription,
+    images: [
+      {
+        url: "/twitter-image",
+        width: 1200,
+        height: 630,
+        alt: `Contact — ${siteConfig.company}`,
+      },
+    ],
   },
 };
 
@@ -63,7 +88,7 @@ export default function ContactPage() {
 
       <LuxuryReveal immediate delay={0.22}>
         <div id="packages" className="mt-14 scroll-mt-24">
-          <RazorpayCheckout />
+          <RazorpayCheckout headingLevel="h2" />
         </div>
       </LuxuryReveal>
     </section>

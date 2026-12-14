@@ -151,10 +151,14 @@ function ensureRazorpayLoaded(): Promise<RazorpayConstructor> {
 export function RazorpayCheckout({
   title = "Select a Website Package",
   subtitle = "Choose a package below and complete your booking securely with Razorpay.",
+  headingLevel = "h3",
 }: {
   title?: string;
   subtitle?: string;
+  headingLevel?: "h2" | "h3";
 }) {
+  const SectionHeading = headingLevel;
+  const OptionHeading = headingLevel === "h2" ? "h3" : "h4";
   const [selectedId, setSelectedId] = useState<ServicePackage["id"]>(
     servicePackages[0].id
   );
@@ -358,9 +362,9 @@ export function RazorpayCheckout({
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#8B9BCB]">
           Book Your Website
         </p>
-        <h3 className="text-xl font-medium tracking-[-0.02em] text-[#F2F2F0] sm:text-2xl">
+        <SectionHeading className="text-xl font-medium tracking-[-0.02em] text-[#F2F2F0] sm:text-2xl">
           {title}
-        </h3>
+        </SectionHeading>
         <p className="max-w-2xl text-sm text-[#9095A1]">{subtitle}</p>
       </div>
 
@@ -406,9 +410,9 @@ export function RazorpayCheckout({
                   </span>
                 </div>
 
-                <h4 className="mt-3 text-lg font-medium tracking-[-0.02em] text-[#F2F2F0]">
+                <OptionHeading className="mt-3 text-lg font-medium tracking-[-0.02em] text-[#F2F2F0]">
                   {pkg.name}
-                </h4>
+                </OptionHeading>
                 <p className="mt-2 text-sm leading-relaxed text-[#9095A1]">
                   {pkg.description}
                 </p>

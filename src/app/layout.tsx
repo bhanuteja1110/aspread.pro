@@ -1,3 +1,4 @@
+import React from "react";
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Manrope } from "next/font/google";
 import "./globals.css";
@@ -6,6 +7,7 @@ import { MotionProvider } from "@/components/motion/luxury-motion";
 import { AmbientBackdrop } from "@/components/background/ambient-backdrop";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import GoogleAnalytics from "./components/GoogleAnalytics";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -22,14 +24,19 @@ const ibmPlexMono = IBM_Plex_Mono({
 
 const baseUrl = siteConfig.siteUrl.replace(/\/$/, "");
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+const defaultTitle = `${siteConfig.company} — Digital Products & Technology`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
+  applicationName: siteConfig.company,
   title: {
-    default: `${siteConfig.company} | ${siteConfig.tagline} — ${siteConfig.founderName}`,
+    default: defaultTitle,
     template: `%s — ${siteConfig.company}`,
   },
   description: siteConfig.description,
+  authors: [{ name: siteConfig.founderName, url: baseUrl }],
+  creator: siteConfig.founderName,
+  publisher: siteConfig.company,
   alternates: {
     canonical: "/",
   },
@@ -38,17 +45,40 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: baseUrl,
     siteName: siteConfig.company,
-    title: `${siteConfig.company} — ${siteConfig.tagline}`,
+    title: defaultTitle,
     description: siteConfig.description,
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: defaultTitle,
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.company} — ${siteConfig.tagline}`,
+    title: defaultTitle,
     description: siteConfig.description,
+    images: [
+      {
+        url: "/twitter-image",
+        width: 1200,
+        height: 630,
+        alt: defaultTitle,
+      },
+    ],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
   ...(googleVerification ? { verification: { google: googleVerification } } : {}),
 };
@@ -123,6 +153,7 @@ export default function RootLayout({
             __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
           }}
         />
+        <GoogleAnalytics />
       </body>
     </html>
   );
