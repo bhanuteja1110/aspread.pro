@@ -3,6 +3,7 @@ import { findServicePackage } from "@/data/products";
 import {
   createRazorpayClient,
   extractRazorpayErrorMessage,
+  getRazorpayCredentials,
   isRazorpayApiAuthError,
 } from "@/lib/razorpay";
 
@@ -89,6 +90,7 @@ export async function POST(request: NextRequest) {
   const receipt = rawReceipt.slice(0, 40);
 
   try {
+    const { keyId } = getRazorpayCredentials();
     const razorpay = createRazorpayClient();
     const order = await razorpay.orders.create({
       amount: amountPaise,
@@ -101,6 +103,7 @@ export async function POST(request: NextRequest) {
       order_id: order.id,
       amount: order.amount,
       currency: order.currency,
+      key_id: keyId,
     });
   } catch (error) {
     if (isRazorpayApiAuthError(error)) {

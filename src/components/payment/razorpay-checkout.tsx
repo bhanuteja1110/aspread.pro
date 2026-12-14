@@ -154,16 +154,6 @@ export function RazorpayCheckout({
   const isBusy = status.type === "loading";
 
   async function handleCheckout(pkg: ServicePackage) {
-    const publicKey = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID?.trim();
-    if (!publicKey) {
-      setStatus({
-        type: "error",
-        message:
-          "Razorpay public key is not configured (NEXT_PUBLIC_RAZORPAY_KEY_ID).",
-      });
-      return;
-    }
-
     if (pkg.amountPaise < 100) {
       setStatus({
         type: "error",
@@ -197,8 +187,13 @@ export function RazorpayCheckout({
         order_id?: string;
         amount?: number;
         currency?: string;
+        key_id?: string;
         error?: string;
       };
+
+      const checkoutKey =
+        orderData.key_id?.trim() ||
+        process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID?.trim();
 
       if (
         !orderRes.ok ||
@@ -213,10 +208,19 @@ export function RazorpayCheckout({
         return;
       }
 
+      if (!checkoutKey) {
+        setStatus({
+          type: "error",
+          message:
+            "Razorpay public key is not configured (RAZORPAY_KEY_ID / NEXT_PUBLIC_RAZORPAY_KEY_ID).",
+        });
+        return;
+      }
+
       setStatus({ type: "loading", message: "Opening Razorpay checkout..." });
 
       const rzp = new RazorpaySdk({
-        key: publicKey,
+        key: checkoutKey,
         amount: orderData.amount,
         currency: orderData.currency,
         name: siteConfig.company,
