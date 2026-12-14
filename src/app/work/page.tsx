@@ -96,6 +96,31 @@ export default function WorkPage() {
         <HairlineRule immediate delay={0.1} />
       </div>
 
+      <LuxuryReveal immediate delay={0.12}>
+        <section
+          aria-labelledby="case-study-overview"
+          className="mb-12 flex flex-col justify-between gap-4 border-b border-[#202530] pb-8 lg:flex-row lg:items-end"
+        >
+          <div className="max-w-2xl space-y-2.5">
+            <h2
+              id="case-study-overview"
+              className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#8B9BCB]"
+            >
+              Case Study · Custom E-Commerce Storefront
+            </h2>
+            <p className="text-sm leading-relaxed text-[#9095A1] sm:text-base">
+              Built by {siteConfig.company} ({siteConfig.founderName}),{" "}
+              {siteConfig.project.displayName} is a custom storefront and
+              product catalog experience launched with full custom domain
+              configuration at {siteConfig.project.domain}.
+            </p>
+          </div>
+          <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#9095A1]">
+            Storefront · Catalog · Domain
+          </span>
+        </section>
+      </LuxuryReveal>
+
       {/* Genuine live storefront previews */}
       <div className="space-y-10 sm:space-y-14">
         <LuxuryReveal immediate delay={0.14}>

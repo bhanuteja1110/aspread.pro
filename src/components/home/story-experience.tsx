@@ -185,6 +185,10 @@ export function StoryExperience() {
               style={{ animationDelay: "110ms" }}
               className="luxury-clip-enter"
             >
+              <span className="sr-only">
+                {siteConfig.company} — Digital Products &amp; Technology by{" "}
+                {siteConfig.founderName}
+              </span>
               <Image
                 src="/images/aspread-logo.png"
                 alt={siteConfig.company}
@@ -206,7 +210,9 @@ export function StoryExperience() {
                 style={{ animationDelay: "220ms" }}
                 className="luxury-fade-enter text-[clamp(1.2rem,2.4vw,1.65rem)] font-medium leading-[1.28] tracking-[-0.025em] text-[#F2F2F0]"
               >
-                {siteConfig.tagline}. Crafted for founders who refuse ordinary.
+                {siteConfig.company}, founded by {siteConfig.founderName}, builds
+                custom websites, domain setups, and payment integrations for
+                businesses.
               </p>
               <p
                 style={{ animationDelay: "260ms" }}

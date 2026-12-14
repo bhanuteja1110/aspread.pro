@@ -37,15 +37,14 @@ export const metadata: Metadata = {
   authors: [{ name: siteConfig.founderName, url: baseUrl }],
   creator: siteConfig.founderName,
   publisher: siteConfig.company,
-  alternates: {
-    canonical: "/",
-  },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/favicon-96x96.png", type: "image/png", sizes: "96x96" },
+      { url: "/favicon.ico?v=2", sizes: "48x48" },
+      { url: "/favicon.svg?v=2", type: "image/svg+xml" },
+      { url: "/favicon-96x96.png?v=2", type: "image/png", sizes: "96x96" },
+      { url: "/favicon-48x48.png?v=2", type: "image/png", sizes: "48x48" },
     ],
-    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+    apple: [{ url: "/apple-touch-icon.png?v=2", sizes: "180x180" }],
   },
   manifest: "/site.webmanifest",
   openGraph: {
@@ -91,37 +90,6 @@ export const metadata: Metadata = {
   ...(googleVerification ? { verification: { google: googleVerification } } : {}),
 };
 
-const structuredData = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Organization",
-      "@id": `${baseUrl}/#organization`,
-      name: siteConfig.company,
-      alternateName: "ASPREAD",
-      url: `${baseUrl}/`,
-      logo: `${baseUrl}/images/aspread-logo.png`,
-      email: siteConfig.email,
-      founder: {
-        "@id": `${baseUrl}/#person`,
-      },
-      sameAs: [...siteConfig.socialProfiles],
-    },
-    {
-      "@type": "Person",
-      "@id": `${baseUrl}/#person`,
-      name: siteConfig.founderName,
-      alternateName: siteConfig.founderShortName,
-      url: `${baseUrl}/`,
-      jobTitle: "Founder",
-      worksFor: {
-        "@id": `${baseUrl}/#organization`,
-      },
-      sameAs: [...siteConfig.socialProfiles],
-    },
-  ],
-};
-
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
@@ -155,12 +123,6 @@ export default function RootLayout({
             <SiteFooter />
           </div>
         </MotionProvider>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
-          }}
-        />
         <GoogleAnalytics />
       </body>
     </html>
