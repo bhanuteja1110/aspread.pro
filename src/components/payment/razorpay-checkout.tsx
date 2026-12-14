@@ -370,8 +370,8 @@ export function RazorpayCheckout({
 
       <div
         role="radiogroup"
-        aria-label="Website package options"
-        className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2"
+        aria-label="Website packages and support options"
+        className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3"
       >
         {servicePackages.map((pkg) => {
           const isSelected = pkg.id === selectedPackage.id;

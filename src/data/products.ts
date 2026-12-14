@@ -1,5 +1,8 @@
 export interface ServicePackage {
-  id: "single-website-domain" | "websites-payment-domain";
+  id:
+    | "single-website-domain"
+    | "websites-payment-domain"
+    | "buy-me-a-coffee";
   index: string;
   name: string;
   shortLabel: string;
@@ -31,6 +34,17 @@ export const servicePackages: readonly ServicePackage[] = [
     priceInr: 15000,
     priceLabel: "₹15,000",
     amountPaise: 1_500_000,
+  },
+  {
+    id: "buy-me-a-coffee",
+    index: "03",
+    name: "Buy Me a Coffee",
+    shortLabel: "₹10",
+    description:
+      "Support ASpread with a quick ₹10 coffee contribution.",
+    priceInr: 10,
+    priceLabel: "₹10",
+    amountPaise: 1_000,
   },
 ] as const;
 

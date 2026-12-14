@@ -441,11 +441,11 @@ export function StoryExperience() {
               })}
 
               {/* Package summary pills */}
-              <div className="grid grid-cols-2 gap-3 pt-2">
+              <div className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-3 lg:grid-cols-2">
                 {servicePackages.map((pkg) => (
                   <div
                     key={pkg.id}
-                    className="rounded-[4px] border border-[#202530] bg-[#0D1016] p-4"
+                    className="rounded-[4px] border border-[#202530] bg-[#0D1016] p-4 last:col-span-2 sm:last:col-span-1 lg:last:col-span-2"
                   >
                     <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8B9BCB]">
                       Option {pkg.index}
