@@ -106,6 +106,13 @@ export default function RootLayout({
       lang="en"
       className={`${manrope.variable} ${ibmPlexMono.variable} dark`}
     >
+      <head>
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2182741250585427"
+          crossOrigin="anonymous"
+        />
+      </head>
       <body className="min-h-screen bg-[#08090C] font-sans text-[#F2F2F0] antialiased">
         <a
           href="#main-content"
