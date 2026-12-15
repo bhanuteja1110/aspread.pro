@@ -1,6 +1,6 @@
 import React from "react";
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Manrope } from "next/font/google";
+import { Geist_Mono, Manrope } from "next/font/google";
 import "./globals.css";
 import { siteConfig } from "@/data/site";
 import { MotionProvider } from "@/components/motion/luxury-motion";
@@ -15,23 +15,22 @@ const manrope = Manrope({
   display: "swap",
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-ibm-plex-mono",
+  variable: "--font-geist-mono",
   display: "swap",
 });
 
 const baseUrl = siteConfig.siteUrl.replace(/\/$/, "");
 const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
-const defaultTitle = `${siteConfig.company} — Digital Products & Technology`;
+const defaultTitle = `${siteConfig.company} · Digital Experiences, Websites & Custom Solutions`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   applicationName: siteConfig.company,
   title: {
     default: defaultTitle,
-    template: `%s — ${siteConfig.company}`,
+    template: `%s · ${siteConfig.company}`,
   },
   description: siteConfig.description,
   authors: [{ name: siteConfig.founderName, url: baseUrl }],
@@ -49,7 +48,7 @@ export const metadata: Metadata = {
   manifest: "/site.webmanifest",
   openGraph: {
     type: "website",
-    locale: "en_US",
+    locale: "en_IN",
     url: baseUrl,
     siteName: siteConfig.company,
     title: defaultTitle,
@@ -93,7 +92,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#08090C",
+  themeColor: "#000000",
 };
 
 export default function RootLayout({
@@ -104,19 +103,12 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${manrope.variable} ${ibmPlexMono.variable} dark`}
+      className={`${manrope.variable} ${geistMono.variable} dark`}
     >
-      <head>
-        <script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2182741250585427"
-          crossOrigin="anonymous"
-        />
-      </head>
-      <body className="min-h-screen bg-[#08090C] font-sans text-[#F2F2F0] antialiased">
+      <body className="min-h-screen bg-[#000000] font-sans text-[#F2F2F0] antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:border focus:border-[#8B9BCB] focus:bg-[#141821] focus:px-4 focus:py-2 focus:font-mono focus:text-xs focus:text-[#F2F2F0]"
+          className="caption-4 sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:border focus:border-[#8B9BCB] focus:bg-[#1F1F1F] focus:px-3 focus:py-2 focus:text-[#F2F2F0]"
         >
           Skip to content
         </a>

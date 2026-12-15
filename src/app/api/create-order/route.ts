@@ -11,6 +11,7 @@ export const runtime = "nodejs";
 
 interface CreateOrderBody {
   productId?: unknown;
+  paymentMode?: unknown;
   amount?: unknown;
   currency?: unknown;
   receipt?: unknown;
@@ -34,7 +35,7 @@ export async function POST(request: NextRequest) {
   if (body.productId !== undefined) {
     if (typeof body.productId !== "string" || !body.productId.trim()) {
       return NextResponse.json(
-        { error: "Invalid product selection." },
+        { error: "Invalid package selection." },
         { status: 400 }
       );
     }
@@ -42,15 +43,25 @@ export async function POST(request: NextRequest) {
     const selectedPackage = findServicePackage(body.productId.trim());
     if (!selectedPackage) {
       return NextResponse.json(
-        { error: "Selected product option was not found." },
+        { error: "Selected package option was not found." },
         { status: 400 }
       );
     }
 
-    amountPaise = selectedPackage.amountPaise;
+    const mode =
+      body.paymentMode === "advance" || body.paymentMode === "full"
+        ? body.paymentMode
+        : "full";
+
+    amountPaise =
+      mode === "advance"
+        ? Math.round(selectedPackage.amountPaise / 2)
+        : selectedPackage.amountPaise;
+
     orderNotes = {
       product_id: selectedPackage.id,
       product_name: selectedPackage.name,
+      payment_mode: mode,
     };
   } else {
     const parsedAmount =

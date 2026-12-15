@@ -2,9 +2,10 @@
 
 import React, { useRef, useState } from "react";
 import Script from "next/script";
-import { motion } from "framer-motion";
+import { ArrowRight, Check, ShieldCheck } from "@phosphor-icons/react";
 import { servicePackages, type ServicePackage } from "@/data/products";
 import { siteConfig } from "@/data/site";
+import { HairlineRule } from "@/components/motion/luxury-motion";
 import { Button, type ButtonInteractiveState } from "@/components/ui/button";
 
 const RAZORPAY_CHECKOUT_SCRIPT = "https://checkout.razorpay.com/v1/checkout.js";
@@ -67,6 +68,8 @@ declare global {
   }
 }
 
+type PaymentMode = "advance" | "full";
+
 type CheckoutStatus =
   | { type: "idle" }
   | { type: "loading"; message: string }
@@ -79,6 +82,10 @@ type CheckoutStatus =
       paymentId: string;
       packageName: string;
     };
+
+function formatInr(paise: number): string {
+  return `₹${Math.round(paise / 100).toLocaleString("en-IN")}`;
+}
 
 function ensureRazorpayLoaded(): Promise<RazorpayConstructor> {
   if (typeof window !== "undefined" && typeof window.Razorpay === "function") {
@@ -103,7 +110,7 @@ function ensureRazorpayLoaded(): Promise<RazorpayConstructor> {
           } else {
             reject(
               new Error(
-                "Unable to open the payment window. Please refresh and try again."
+                "Unable to open the payment window. Refresh and try again."
               )
             );
           }
@@ -115,7 +122,7 @@ function ensureRazorpayLoaded(): Promise<RazorpayConstructor> {
         () =>
           reject(
             new Error(
-              "Unable to reach payment provider. Please check your connection and try again."
+              "Unable to reach payment provider. Check your connection and try again."
             )
           ),
         { once: true }
@@ -132,7 +139,7 @@ function ensureRazorpayLoaded(): Promise<RazorpayConstructor> {
       } else {
         reject(
           new Error(
-            "Unable to open the payment window. Please refresh and try again."
+            "Unable to open the payment window. Refresh and try again."
           )
         );
       }
@@ -140,7 +147,7 @@ function ensureRazorpayLoaded(): Promise<RazorpayConstructor> {
     script.onerror = () => {
       reject(
         new Error(
-          "Unable to reach payment provider. Please check your connection and try again."
+          "Unable to reach payment provider. Check your connection and try again."
         )
       );
     };
@@ -149,9 +156,9 @@ function ensureRazorpayLoaded(): Promise<RazorpayConstructor> {
 }
 
 export function RazorpayCheckout({
-  title = "Select a Website Package",
-  subtitle = "Choose a package below and complete your booking securely with Razorpay.",
-  headingLevel = "h3",
+  title = "Book an approved project scope",
+  subtitle = "Once requirements are discussed and quoted, pay your 50% development advance or full package securely with Razorpay.",
+  headingLevel = "h2",
 }: {
   title?: string;
   subtitle?: string;
@@ -159,14 +166,19 @@ export function RazorpayCheckout({
 }) {
   const SectionHeading = headingLevel;
   const OptionHeading = headingLevel === "h2" ? "h3" : "h4";
-  const [selectedId, setSelectedId] = useState<ServicePackage["id"]>(
-    servicePackages[0].id
-  );
+  const [selectedId, setSelectedId] = useState<ServicePackage["id"]>("super");
+  const [paymentMode, setPaymentMode] = useState<PaymentMode>("advance");
   const [status, setStatus] = useState<CheckoutStatus>({ type: "idle" });
   const modalSettledRef = useRef<boolean>(false);
 
   const selectedPackage =
-    servicePackages.find((pkg) => pkg.id === selectedId) ?? servicePackages[0];
+    servicePackages.find((pkg) => pkg.id === selectedId) ?? servicePackages[1];
+  const payablePaise =
+    paymentMode === "advance"
+      ? Math.round(selectedPackage.amountPaise / 2)
+      : selectedPackage.amountPaise;
+  const payableLabel = formatInr(payablePaise);
+
   const isBusy = status.type === "loading";
   const buttonState: ButtonInteractiveState =
     status.type === "loading"
@@ -176,7 +188,7 @@ export function RazorpayCheckout({
         : "idle";
 
   async function handleCheckout(pkg: ServicePackage) {
-    if (pkg.amountPaise < 100) {
+    if (payablePaise < 100) {
       setStatus({
         type: "error",
         message: "Minimum payment amount is ₹1.00.",
@@ -186,7 +198,7 @@ export function RazorpayCheckout({
 
     setStatus({
       type: "loading",
-      message: `Preparing checkout for ${pkg.name} (${pkg.priceLabel})...`,
+      message: `Preparing checkout for ${pkg.name} (${payableLabel})...`,
     });
     modalSettledRef.current = false;
 
@@ -198,7 +210,7 @@ export function RazorpayCheckout({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           productId: pkg.id,
-          amount: pkg.amountPaise,
+          paymentMode,
           currency: "INR",
           receipt: `aspread_${Date.now()}`,
         }),
@@ -224,9 +236,9 @@ export function RazorpayCheckout({
       ) {
         const friendlyError =
           orderRes.status === 401 || orderRes.status >= 500
-            ? "Online checkout is temporarily unavailable. Please contact support@aspread.pro."
+            ? "Online checkout is temporarily unavailable. Contact support@aspread.pro or message us on WhatsApp."
             : orderData.error ||
-              "Unable to start checkout right now. Please try again.";
+              "Unable to start checkout right now. Try again shortly.";
         setStatus({
           type: "error",
           message: friendlyError,
@@ -238,23 +250,27 @@ export function RazorpayCheckout({
         setStatus({
           type: "error",
           message:
-            "Online payments are temporarily unavailable. Please contact support@aspread.pro.",
+            "Online payments are temporarily unavailable. Contact support@aspread.pro or WhatsApp +91 6303934410.",
         });
         return;
       }
 
       setStatus({ type: "loading", message: "Opening payment window..." });
 
+      const modeLabel =
+        paymentMode === "advance" ? "50% Advance" : "Full Package";
+
       const rzp = new RazorpaySdk({
         key: checkoutKey,
         amount: orderData.amount,
         currency: orderData.currency,
         name: siteConfig.company,
-        description: `${pkg.name} — ${pkg.priceLabel}`,
+        description: `${pkg.name} (${modeLabel}) · ${payableLabel}`,
         order_id: orderData.order_id,
         notes: {
           package_id: pkg.id,
           package_name: pkg.name,
+          payment_mode: paymentMode,
         },
         theme: {
           color: "#5268B8",
@@ -298,7 +314,7 @@ export function RazorpayCheckout({
                 type: "error",
                 message:
                   verifyData.error ||
-                  "We could not confirm this payment. Please contact support@aspread.pro.",
+                  "Payment could not be confirmed. Contact support@aspread.pro with your reference.",
               });
               return;
             }
@@ -307,16 +323,16 @@ export function RazorpayCheckout({
               type: "success",
               message:
                 verifyData.message ||
-                "Payment confirmed. We will reach out shortly to begin your build.",
+                "Payment confirmed. ASpread will follow up shortly with next steps.",
               orderId: response.razorpay_order_id,
               paymentId: response.razorpay_payment_id,
-              packageName: pkg.name,
+              packageName: `${pkg.name} (${modeLabel})`,
             });
           } catch {
             setStatus({
               type: "error",
               message:
-                "Connection interrupted while confirming payment. Please contact support@aspread.pro.",
+                "Connection interrupted while confirming payment. Contact support@aspread.pro.",
             });
           }
         },
@@ -327,7 +343,7 @@ export function RazorpayCheckout({
         const reason =
           failure.error?.description ||
           failure.error?.reason ||
-          "Payment could not be completed. Please try again.";
+          "Payment could not be completed. Try again or contact support@aspread.pro.";
         setStatus({
           type: "error",
           message: reason,
@@ -339,13 +355,13 @@ export function RazorpayCheckout({
       const message =
         err instanceof Error
           ? err.message
-          : "Unable to open the payment window. Please try again.";
+          : "Unable to open the payment window. Try again shortly.";
       setStatus({ type: "error", message });
     }
   }
 
   return (
-    <div className="rounded-[4px] border border-[#202530] bg-[#0D1016] p-6 sm:p-8">
+    <div className="space-y-6 rounded-2xl border border-[#313131] bg-[#181818] p-6 sm:p-8">
       <Script
         src={RAZORPAY_CHECKOUT_SCRIPT}
         strategy="afterInteractive"
@@ -353,106 +369,150 @@ export function RazorpayCheckout({
           setStatus({
             type: "error",
             message:
-              "Unable to reach payment provider. Please check your connection and try again.",
+              "Unable to reach payment provider. Check your connection and try again.",
           })
         }
       />
 
-      <div className="space-y-2">
-        <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#8B9BCB]">
-          Book Your Website
-        </p>
-        <SectionHeading className="text-xl font-medium tracking-[-0.02em] text-[#F2F2F0] sm:text-2xl">
-          {title}
-        </SectionHeading>
-        <p className="max-w-2xl text-sm text-[#9095A1]">{subtitle}</p>
+      <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+        <div className="space-y-2">
+          <p className="caption-3 text-[#8B9BCB]">
+            Razorpay Milestone Booking
+          </p>
+          <SectionHeading className="heading-4 text-[#F2F2F0]">
+            {title}
+          </SectionHeading>
+          <p className="body-6 max-w-2xl text-[#B0B0B0]">{subtitle}</p>
+        </div>
+
+        <div
+          role="group"
+          aria-label="Payment schedule mode"
+          className="inline-flex w-fit rounded-xl border border-[#313131] bg-[#1F1F1F] p-1"
+        >
+          <button
+            type="button"
+            disabled={isBusy}
+            aria-pressed={paymentMode === "advance"}
+            onClick={() => setPaymentMode("advance")}
+            className={`button-sm rounded-lg px-3 py-2 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              paymentMode === "advance"
+                ? "bg-[#272727] text-[#FFFFFF]"
+                : "text-[#B0B0B0] hover:text-[#F2F2F0]"
+            }`}
+          >
+            50% Advance
+          </button>
+          <button
+            type="button"
+            disabled={isBusy}
+            aria-pressed={paymentMode === "full"}
+            onClick={() => setPaymentMode("full")}
+            className={`button-sm rounded-lg px-3 py-2 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              paymentMode === "full"
+                ? "bg-[#272727] text-[#FFFFFF]"
+                : "text-[#B0B0B0] hover:text-[#F2F2F0]"
+            }`}
+          >
+            Full Package
+          </button>
+        </div>
       </div>
 
       <div
         role="radiogroup"
-        aria-label="Website packages and support options"
-        className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3"
+        aria-label="Website packages"
+        className="grid grid-cols-1 gap-4 md:grid-cols-3"
       >
         {servicePackages.map((pkg) => {
           const isSelected = pkg.id === selectedPackage.id;
+          const cardAmountLabel =
+            paymentMode === "advance"
+              ? formatInr(Math.round(pkg.amountPaise / 2))
+              : pkg.priceLabel;
+
           return (
-            <motion.button
+            <button
               key={pkg.id}
               type="button"
               role="radio"
               aria-checked={isSelected}
               disabled={isBusy}
-              whileTap={isBusy ? undefined : { scale: 0.985 }}
-              transition={{ type: "spring", stiffness: 460, damping: 30 }}
               onClick={() => {
                 setSelectedId(pkg.id);
                 if (status.type !== "idle") {
                   setStatus({ type: "idle" });
                 }
               }}
-              className={`group flex min-h-[44px] flex-col justify-between rounded-[4px] border p-5 text-left transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60 ${
+              className={`flex flex-col justify-between rounded-xl border p-4 text-left transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] disabled:cursor-not-allowed disabled:opacity-60 sm:p-6 ${
                 isSelected
-                  ? "border-[#5268B8] bg-[#141821]"
-                  : "border-[#202530] bg-[#08090C] hover:border-[#5268B8]/60 hover:bg-[#141821]/60"
+                  ? "border-[#5268B8] bg-[#272727]"
+                  : "border-[#313131] bg-[#1F1F1F] hover:border-[#5268B8]"
               }`}
             >
-              <div>
-                <div className="flex items-center justify-between gap-4">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8B9BCB]">
-                    Option {pkg.index}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="caption-4 font-mono text-[#8B9BCB]">
+                    {pkg.index} · {pkg.tierLabel}
                   </span>
-                  <span
-                    className={`font-mono text-[11px] uppercase tracking-[0.14em] ${
-                      isSelected ? "text-[#F2F2F0]" : "text-[#9095A1]"
-                    }`}
-                  >
-                    {isSelected ? "Selected" : pkg.shortLabel}
-                  </span>
+                  {isSelected && (
+                    <span className="inline-flex rounded-sm bg-[#181818] p-1 text-[#8B9BCB]">
+                      <Check size={12} weight="bold" aria-hidden="true" />
+                    </span>
+                  )}
                 </div>
 
-                <OptionHeading className="mt-3 text-lg font-medium tracking-[-0.02em] text-[#F2F2F0]">
+                <OptionHeading className="heading-6 text-[#F2F2F0]">
                   {pkg.name}
                 </OptionHeading>
-                <p className="mt-2 text-sm leading-relaxed text-[#9095A1]">
-                  {pkg.description}
-                </p>
+                <p className="body-6 text-[#B0B0B0]">{pkg.audience}</p>
               </div>
 
-              <div className="mt-5 flex items-baseline justify-between border-t border-[#202530] pt-4">
-                <span className="text-2xl font-medium tracking-[-0.03em] text-[#F2F2F0]">
-                  {pkg.priceLabel}
-                </span>
-                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#9095A1]">
-                  One-time · INR
-                </span>
+              <div className="mt-6 space-y-1">
+                <p className="heading-5 font-mono text-[#FFFFFF]">
+                  {cardAmountLabel}
+                </p>
+                <p className="caption-5 text-[#9B9B9B]">
+                  {paymentMode === "advance"
+                    ? `50% advance (${pkg.priceLabel} total)`
+                    : pkg.priceNote}
+                </p>
               </div>
-            </motion.button>
+            </button>
           );
         })}
       </div>
 
-      <div className="mt-6 flex flex-col justify-between gap-4 border-t border-[#202530] pt-5 sm:flex-row sm:items-center">
+      <HairlineRule />
+
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div className="space-y-1">
-          <p className="font-mono text-xs text-[#F2F2F0]">
-            {selectedPackage.name} — {selectedPackage.priceLabel}
+          <p className="title-4 text-[#F2F2F0]">
+            {selectedPackage.name} ·{" "}
+            {paymentMode === "advance" ? "50% Advance" : "Full Package"} ·{" "}
+            <span className="font-mono">{payableLabel}</span>
           </p>
-          <p className="font-mono text-[11px] text-[#9095A1]">
-            Secured by Razorpay · UPI, Cards & NetBanking
+          <p className="caption-2 inline-flex items-center gap-2 text-[#9B9B9B]">
+            <ShieldCheck size={14} className="text-[#8B9BCB]" aria-hidden="true" />
+            <span>
+              Secured by Razorpay · UPI, Cards, and NetBanking · Pro custom
+              scopes use agreed quotes
+            </span>
           </p>
         </div>
 
         <Button
           type="button"
           variant="primary"
-          size="lg"
+          size="md"
           state={buttonState}
-          loadingText="Processing..."
+          loadingText="Preparing Payment"
           successText="Payment Confirmed"
-          icon="→"
+          icon={<ArrowRight size={16} weight="bold" />}
           onClick={() => handleCheckout(selectedPackage)}
           className="w-full sm:w-auto"
         >
-          Pay {selectedPackage.priceLabel}
+          Pay {payableLabel}
         </Button>
       </div>
 
@@ -460,20 +520,20 @@ export function RazorpayCheckout({
         <div
           role="status"
           aria-live="polite"
-          className={`mt-4 border px-4 py-3 font-mono text-xs ${
+          className={`rounded-xl border bg-[#1F1F1F] p-4 ${
             status.type === "success"
-              ? "border-emerald-500/40 bg-emerald-950/30 text-emerald-200"
+              ? "border-emerald-500/40 text-emerald-300"
               : status.type === "error"
-                ? "border-rose-500/40 bg-rose-950/30 text-rose-200"
+                ? "border-rose-500/40 text-rose-300"
                 : status.type === "cancelled"
-                  ? "border-amber-500/40 bg-amber-950/25 text-amber-200"
-                  : "border-[#5268B8]/40 bg-[#141821] text-[#8B9BCB]"
+                  ? "border-amber-500/40 text-amber-300"
+                  : "border-[#5268B8] text-[#8B9BCB]"
           }`}
         >
-          <p>{status.message}</p>
+          <p className="body-5">{status.message}</p>
           {status.type === "success" && (
-            <p className="mt-1 text-[11px] text-emerald-300/80">
-              {status.packageName} · Order: {status.orderId} · Reference:{" "}
+            <p className="caption-4 mt-2 font-mono text-[#B0B0B0]">
+              {status.packageName} · Order: {status.orderId} · Payment:{" "}
               {status.paymentId}
             </p>
           )}

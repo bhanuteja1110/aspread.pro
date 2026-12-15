@@ -2,9 +2,15 @@
 
 import React from "react";
 import { motion, MotionConfig } from "framer-motion";
-import { PerformanceProvider } from "@/components/motion/performance-provider";
+import {
+  PerformanceProvider,
+  usePerformanceTier,
+} from "@/components/motion/performance-provider";
 
-export const LUXURY_EASE: [number, number, number, number] = [0.19, 1, 0.22, 1];
+export const EDITORIAL_EASE: [number, number, number, number] = [
+  0.22, 1, 0.36, 1,
+];
+export const LUXURY_EASE = EDITORIAL_EASE;
 
 export function MotionProvider({ children }: { children: React.ReactNode }) {
   return (
@@ -26,14 +32,16 @@ export function LuxuryReveal({
   children,
   className = "",
   delay = 0,
-  y = 18,
+  y = 32,
   immediate = false,
 }: LuxuryRevealProps) {
+  const { prefersReducedMotion } = usePerformanceTier();
+
   if (immediate) {
     return (
       <div
         style={{ animationDelay: `${Math.round(delay * 1000)}ms` }}
-        className={`luxury-fade-enter ${className}`}
+        className={`editorial-fade-enter ${className}`}
       >
         {children}
       </div>
@@ -42,10 +50,10 @@ export function LuxuryReveal({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y }}
+      whileInView={prefersReducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.08 }}
-      transition={{ duration: 0.62, delay, ease: LUXURY_EASE }}
+      transition={{ duration: 0.68, delay, ease: EDITORIAL_EASE }}
       className={className}
     >
       {children}
@@ -55,32 +63,13 @@ export function LuxuryReveal({
 
 export function HairlineRule({
   className = "",
-  delay = 0,
-  immediate = false,
 }: {
   className?: string;
-  delay?: number;
-  immediate?: boolean;
 }) {
-  if (immediate) {
-    return (
-      <div
-        aria-hidden="true"
-        style={{ animationDelay: `${Math.round(delay * 1000)}ms` }}
-        className={`luxury-rule-sweep h-px w-full bg-[#202530] ${className}`}
-      />
-    );
-  }
-
   return (
-    <motion.div
+    <div
       aria-hidden="true"
-      initial={{ scaleX: 0 }}
-      whileInView={{ scaleX: 1 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.72, delay, ease: LUXURY_EASE }}
-      style={{ transformOrigin: "left center" }}
-      className={`h-px w-full bg-[#202530] ${className}`}
+      className={`h-px w-full bg-[#313131] ${className}`}
     />
   );
 }

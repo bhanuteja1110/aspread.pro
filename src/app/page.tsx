@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import React from "react";
 import { siteConfig } from "@/data/site";
+import { faqItems } from "@/data/faq";
 import { StoryExperience } from "@/components/home/story-experience";
 
 const baseUrl = siteConfig.siteUrl.replace(/\/$/, "");
-const homeTitle = `${siteConfig.company} — Digital Products & Technology`;
+const homeTitle = `${siteConfig.company} · Digital Experiences, Websites & Custom Solutions`;
 
 export const metadata: Metadata = {
   title: {
@@ -60,7 +61,7 @@ const homepageStructuredData = {
         height: 512,
       },
       description:
-        "ASpread by Sanjeevanraopet Bhanuteja builds custom websites, domain setups, and payment integrations for businesses.",
+        "ASpread builds digital experiences, websites and custom solutions for businesses.",
       founder: {
         "@id": `${baseUrl}/#founder`,
       },
@@ -68,6 +69,7 @@ const homepageStructuredData = {
         "@type": "ContactPoint",
         contactType: "sales",
         email: siteConfig.email,
+        telephone: siteConfig.whatsappNumber,
       },
       sameAs: [...siteConfig.socialProfiles],
     },
@@ -91,6 +93,18 @@ const homepageStructuredData = {
       publisher: {
         "@id": `${baseUrl}/#organization`,
       },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${baseUrl}/#faq`,
+      mainEntity: faqItems.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.answer,
+        },
+      })),
     },
   ],
 };

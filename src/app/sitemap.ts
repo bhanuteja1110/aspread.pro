@@ -68,12 +68,31 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${base}/contact`,
       lastModified: getActualLastModified([
         "src/app/contact/page.tsx",
+        "src/components/inquiry/project-inquiry-form.tsx",
         "src/components/payment/razorpay-checkout.tsx",
         "src/data/products.ts",
         "src/data/site.ts",
       ]),
       changeFrequency: "monthly",
       priority: 0.8,
+    },
+    {
+      url: `${base}/privacy`,
+      lastModified: getActualLastModified(["src/app/privacy/page.tsx"]),
+      changeFrequency: "yearly",
+      priority: 0.4,
+    },
+    {
+      url: `${base}/terms`,
+      lastModified: getActualLastModified(["src/app/terms/page.tsx"]),
+      changeFrequency: "yearly",
+      priority: 0.4,
+    },
+    {
+      url: `${base}/refund-policy`,
+      lastModified: getActualLastModified(["src/app/refund-policy/page.tsx"]),
+      changeFrequency: "yearly",
+      priority: 0.4,
     },
   ];
 }
